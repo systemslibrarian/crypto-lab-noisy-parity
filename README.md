@@ -49,6 +49,8 @@ Run an authentication and watch an honest tag get rejected by noise; break HB wi
 
 HB and HB+ are **research protocols** proposed for low-cost devices such as RFID tags; this lab makes **no claim that either was deployed in any product**. What endures is the **LPN assumption** itself: the hardness of learning a secret from noisy parities is one of the assumptions code-based cryptography rests on, and it reappears in lattice- and code-based constructions studied for post-quantum security. The HB family is where that assumption was first turned into an authentication protocol.
 
+Quantum computers already exist. Q-Day would require one capable of compromising deployed public-key systems such as RSA. Post-quantum schemes run on ordinary hardware and aim to stay secure even at that point.
+
 ## How to Run Locally
 
 ```bash
