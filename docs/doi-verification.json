@@ -1,0 +1,42 @@
+{
+  "checkedUtc": "2026-12-21T15:07:22.299083+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1007/3-540-45682-1_4",
+      "crossrefDoi": "10.1007/3-540-45682-1_4",
+      "title": "Secure Human Identification Protocols",
+      "authors": [
+        "Nicholas J. Hopper",
+        "Manuel Blum"
+      ],
+      "year": 2001,
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "ASIACRYPT 2001, pp. 52–66",
+      "crossrefPages": "52-66",
+      "officialSource": "https://www-users.cse.umn.edu/~hoppernj/publications.html",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-45682-1_4",
+      "catalogId": "CL15807",
+      "catalogRowAtCheck": 40738,
+      "citation": "Nicholas J. Hopper, Manuel Blum. Secure Human Identification Protocols. ASIACRYPT 2001, pp. 52–66, 2001."
+    },
+    {
+      "doi": "10.1007/11535218_18",
+      "crossrefDoi": "10.1007/11535218_18",
+      "title": "Authenticating Pervasive Devices with Human Protocols",
+      "authors": [
+        "Ari Juels",
+        "Stephen A. Weis"
+      ],
+      "year": 2005,
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "CRYPTO 2005, pp. 293–308",
+      "crossrefPages": "293-308",
+      "officialSource": "https://www.arijuels.com/publications/",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/11535218_18",
+      "catalogId": "CL14253",
+      "catalogRowAtCheck": 38305,
+      "citation": "Ari Juels, Stephen A. Weis. Authenticating Pervasive Devices with Human Protocols. CRYPTO 2005, pp. 293–308, 2005."
+    }
+  ]
+}

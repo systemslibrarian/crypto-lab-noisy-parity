@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1007/3-540-45682-1_4",
+    "citation": "Nicholas J. Hopper, Manuel Blum. Secure Human Identification Protocols. ASIACRYPT 2001, pp. 52–66, 2001.",
+    "catalogId": "CL15807",
+    "checkedUtc": "2026-12-21",
+    "label": "HB authentication construction",
+    "note": "The original 2001 human-identification protocol construction."
+  },
+  {
+    "doi": "10.1007/11535218_18",
+    "citation": "Ari Juels, Stephen A. Weis. Authenticating Pervasive Devices with Human Protocols. CRYPTO 2005, pp. 293–308, 2005.",
+    "catalogId": "CL14253",
+    "checkedUtc": "2026-12-21",
+    "label": "HB+ authentication construction",
+    "note": "The 2005 HB+ protocol construction for resource-constrained authentication."
+  }
+]

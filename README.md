@@ -94,3 +94,14 @@ All arithmetic runs in the browser. The full man-in-the-middle recovery of a 224
 *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **HB authentication construction.** Nicholas J. Hopper, Manuel Blum. Secure Human Identification Protocols. ASIACRYPT 2001, pp. 52–66, 2001. [doi:10.1007/3-540-45682-1_4](https://doi.org/10.1007/3-540-45682-1_4). The original 2001 human-identification protocol construction.
+- **HB+ authentication construction.** Ari Juels, Stephen A. Weis. Authenticating Pervasive Devices with Human Protocols. CRYPTO 2005, pp. 293–308, 2005. [doi:10.1007/11535218_18](https://doi.org/10.1007/11535218_18). The 2005 HB+ protocol construction for resource-constrained authentication.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
