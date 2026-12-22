@@ -1,0 +1,444 @@
+{
+  "source": "No test vectors are published for HB or HB+. These values follow from the definitions of the two protocols: z = a.x XOR noise, z = a.x XOR b.y XOR noise, accept when at most 20 of 80 checks fail.",
+  "computed_with": "A separate Python script that uses no code of the lab or the kit: vectors as text of 0 and 1, dot products counted character by character, probabilities as exact fractions.",
+  "bit_order": "The first bit of a vector is the highest bit of its first byte.",
+  "x": "8a5107006a0585ce",
+  "y": "24a0cfb7a94226c9",
+  "x_bits": "1000101001010001000001110000000001101010000001011000010111001110",
+  "y_bits": "0010010010100000110011111011011110101001010000100010011011001001",
+  "ask_tag": [
+    {
+      "challenge": "0000000000000000",
+      "a_dot_x": 0,
+      "noise": "001000011100",
+      "replies": "001000011100"
+    },
+    {
+      "challenge": "ffffffffffffffff",
+      "a_dot_x": 1,
+      "noise": "100011001101",
+      "replies": "011100110010"
+    },
+    {
+      "challenge": "8000000000000000",
+      "a_dot_x": 1,
+      "noise": "111111010101",
+      "replies": "000000101010"
+    },
+    {
+      "challenge": "4000000000000000",
+      "a_dot_x": 0,
+      "noise": "100011000001",
+      "replies": "100011000001"
+    },
+    {
+      "challenge": "0100000000000000",
+      "a_dot_x": 0,
+      "noise": "011011110011",
+      "replies": "011011110011"
+    },
+    {
+      "challenge": "0080000000000000",
+      "a_dot_x": 0,
+      "noise": "111111111001",
+      "replies": "111111111001"
+    },
+    {
+      "challenge": "0000000000000001",
+      "a_dot_x": 0,
+      "noise": "101011101010",
+      "replies": "101011101010"
+    },
+    {
+      "challenge": "4c59b19782e0aa65",
+      "a_dot_x": 1,
+      "noise": "001111100101",
+      "replies": "110000011010"
+    },
+    {
+      "challenge": "9b4277700609a2a4",
+      "a_dot_x": 0,
+      "noise": "001111001001",
+      "replies": "001111001001"
+    },
+    {
+      "challenge": "eca0889ec6e9486f",
+      "a_dot_x": 1,
+      "noise": "110001000100",
+      "replies": "001110111011"
+    }
+  ],
+  "tamper": [
+    {
+      "case": "delta hits a 0 of x",
+      "delta": "4000000000000000",
+      "delta_dot_x": 0,
+      "noise": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "failures": 0,
+      "accepted": true
+    },
+    {
+      "case": "delta hits a 0 of x",
+      "delta": "4000000000000000",
+      "delta_dot_x": 0,
+      "noise": "00010000010010110100000000001010000100010010101001000010010000000000100000010100",
+      "failures": 19,
+      "accepted": true
+    },
+    {
+      "case": "delta hits a 0 of x",
+      "delta": "4000000000000000",
+      "delta_dot_x": 0,
+      "noise": "11011110010000100000010100000000000110000000000001000000010100000011001000001100",
+      "failures": 20,
+      "accepted": true
+    },
+    {
+      "case": "delta hits a 0 of x",
+      "delta": "4000000000000000",
+      "delta_dot_x": 0,
+      "noise": "00000000011010110001010001011000000010001000000000000000100110101010010000000011",
+      "failures": 21,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 0 of x",
+      "delta": "4000000000000000",
+      "delta_dot_x": 0,
+      "noise": "10100010011000101011010001111001100101010100001011010101100001010011101111011110",
+      "failures": 40,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 0 of x",
+      "delta": "4000000000000000",
+      "delta_dot_x": 0,
+      "noise": "01111110010100011111111011011011101101011110111111111110111111111101011011100110",
+      "failures": 59,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 0 of x",
+      "delta": "4000000000000000",
+      "delta_dot_x": 0,
+      "noise": "11011011110111111111110100011111110111111000111100000011111111111101111011101111",
+      "failures": 60,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 0 of x",
+      "delta": "4000000000000000",
+      "delta_dot_x": 0,
+      "noise": "11011111101111101011111111011101111111100101111111111101010001010111011111110011",
+      "failures": 61,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 0 of x",
+      "delta": "4000000000000000",
+      "delta_dot_x": 0,
+      "noise": "11111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "failures": 80,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 1 of x",
+      "delta": "8000000000000000",
+      "delta_dot_x": 1,
+      "noise": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "failures": 80,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 1 of x",
+      "delta": "8000000000000000",
+      "delta_dot_x": 1,
+      "noise": "00001000100100110010010000001000000000001010011111000000001000000000000010100010",
+      "failures": 61,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 1 of x",
+      "delta": "8000000000000000",
+      "delta_dot_x": 1,
+      "noise": "00000000000111000000010010000000011010000010000001101100001000001010111000000001",
+      "failures": 60,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 1 of x",
+      "delta": "8000000000000000",
+      "delta_dot_x": 1,
+      "noise": "10001001010100010010000100011110000000001000010000010010010001000001000010100000",
+      "failures": 59,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 1 of x",
+      "delta": "8000000000000000",
+      "delta_dot_x": 1,
+      "noise": "10000010001101101100110100110001011100001011101110100101100001101110101101001011",
+      "failures": 40,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 1 of x",
+      "delta": "8000000000000000",
+      "delta_dot_x": 1,
+      "noise": "10111011001111101100101111110111001111111101111111101101111001101111111110001011",
+      "failures": 21,
+      "accepted": false
+    },
+    {
+      "case": "delta hits a 1 of x",
+      "delta": "8000000000000000",
+      "delta_dot_x": 1,
+      "noise": "11111001111101111111111001101011111101010101111110101101101111011110111111100101",
+      "failures": 20,
+      "accepted": true
+    },
+    {
+      "case": "delta hits a 1 of x",
+      "delta": "8000000000000000",
+      "delta_dot_x": 1,
+      "noise": "11101011110111001001110111110110110111011111101111111111010111111011101111001111",
+      "failures": 19,
+      "accepted": true
+    },
+    {
+      "case": "delta hits a 1 of x",
+      "delta": "8000000000000000",
+      "delta_dot_x": 1,
+      "noise": "11111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "failures": 0,
+      "accepted": true
+    },
+    {
+      "case": "delta is zero",
+      "delta": "0000000000000000",
+      "delta_dot_x": 0,
+      "noise": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "failures": 0,
+      "accepted": true
+    },
+    {
+      "case": "delta is zero",
+      "delta": "0000000000000000",
+      "delta_dot_x": 0,
+      "noise": "00000100100000000000100001010000110110000001100000100010000100011000110000000010",
+      "failures": 19,
+      "accepted": true
+    },
+    {
+      "case": "delta is zero",
+      "delta": "0000000000000000",
+      "delta_dot_x": 0,
+      "noise": "00001100101000001000000000001000100010100110001010010110011000000010001000000000",
+      "failures": 20,
+      "accepted": true
+    },
+    {
+      "case": "delta is zero",
+      "delta": "0000000000000000",
+      "delta_dot_x": 0,
+      "noise": "00010100000000010010011001010000000000010010001010000101001000010011000010000011",
+      "failures": 21,
+      "accepted": false
+    },
+    {
+      "case": "delta is zero",
+      "delta": "0000000000000000",
+      "delta_dot_x": 0,
+      "noise": "11101010110010101000001111000011100100010001011010001001101100110011111011100101",
+      "failures": 40,
+      "accepted": false
+    },
+    {
+      "case": "delta is zero",
+      "delta": "0000000000000000",
+      "delta_dot_x": 0,
+      "noise": "10101111111111111111010111111101101011101110011011001001111011111101011110111100",
+      "failures": 59,
+      "accepted": false
+    },
+    {
+      "case": "delta is zero",
+      "delta": "0000000000000000",
+      "delta_dot_x": 0,
+      "noise": "11110111011111111111011111101111011101010010111011111011111000111101001111101101",
+      "failures": 60,
+      "accepted": false
+    },
+    {
+      "case": "delta is zero",
+      "delta": "0000000000000000",
+      "delta_dot_x": 0,
+      "noise": "10010101111011100101111111111111010111111011111100011111111011111110011111101110",
+      "failures": 61,
+      "accepted": false
+    },
+    {
+      "case": "delta is zero",
+      "delta": "0000000000000000",
+      "delta_dot_x": 0,
+      "noise": "11111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "failures": 80,
+      "accepted": false
+    },
+    {
+      "case": "a delta with many ones",
+      "delta": "97a75443a423eb57",
+      "delta_dot_x": 1,
+      "noise": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "failures": 80,
+      "accepted": false
+    },
+    {
+      "case": "a delta with many ones",
+      "delta": "97a75443a423eb57",
+      "delta_dot_x": 1,
+      "noise": "00000010010000000000000000011000001010000010100001111000111000001100000010010000",
+      "failures": 61,
+      "accepted": false
+    },
+    {
+      "case": "a delta with many ones",
+      "delta": "97a75443a423eb57",
+      "delta_dot_x": 1,
+      "noise": "11000110100001010000010000000010100010000000110100000100000000001100010101000000",
+      "failures": 60,
+      "accepted": false
+    },
+    {
+      "case": "a delta with many ones",
+      "delta": "97a75443a423eb57",
+      "delta_dot_x": 1,
+      "noise": "00110100100010000010010100000000100000011011000000100111010000100000000100000100",
+      "failures": 59,
+      "accepted": false
+    },
+    {
+      "case": "a delta with many ones",
+      "delta": "97a75443a423eb57",
+      "delta_dot_x": 1,
+      "noise": "00010101011011100000111001111101111110000111011010000001010001000111001000110111",
+      "failures": 40,
+      "accepted": false
+    },
+    {
+      "case": "a delta with many ones",
+      "delta": "97a75443a423eb57",
+      "delta_dot_x": 1,
+      "noise": "11001111011111111101111011010110110011011011101010110110111010111111111111101101",
+      "failures": 21,
+      "accepted": false
+    },
+    {
+      "case": "a delta with many ones",
+      "delta": "97a75443a423eb57",
+      "delta_dot_x": 1,
+      "noise": "11111100111111110011111011110111101111110010100101111010011111111101010111111011",
+      "failures": 20,
+      "accepted": true
+    },
+    {
+      "case": "a delta with many ones",
+      "delta": "97a75443a423eb57",
+      "delta_dot_x": 1,
+      "noise": "01111101111101011010111011101111111011111000111011111011011111011110111110011111",
+      "failures": 19,
+      "accepted": true
+    },
+    {
+      "case": "a delta with many ones",
+      "delta": "97a75443a423eb57",
+      "delta_dot_x": 1,
+      "noise": "11111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "failures": 0,
+      "accepted": true
+    }
+  ],
+  "false_tag": [
+    {
+      "b": "0000000000000000",
+      "b_dot_y": 0,
+      "accepted": true
+    },
+    {
+      "b": "8000000000000000",
+      "b_dot_y": 0,
+      "accepted": true
+    },
+    {
+      "b": "2000000000000000",
+      "b_dot_y": 1,
+      "accepted": false
+    },
+    {
+      "b": "8000000000000000",
+      "b_dot_y": 0,
+      "accepted": true
+    },
+    {
+      "b": "0000000000000001",
+      "b_dot_y": 1,
+      "accepted": false
+    },
+    {
+      "b": "4c3cb8b0ce392737",
+      "b_dot_y": 1,
+      "accepted": false
+    },
+    {
+      "b": "ab0be62507458895",
+      "b_dot_y": 0,
+      "accepted": true
+    },
+    {
+      "b": "c4e2ddd034baccf9",
+      "b_dot_y": 1,
+      "accepted": false
+    }
+  ],
+  "rates": {
+    "majority_error": {
+      "1": {
+        "fraction": "1/4",
+        "about": "0.25",
+        "whole_key": "0.000000"
+      },
+      "15": {
+        "fraction": "2321945/134217728",
+        "about": "0.0173",
+        "whole_key": "0.327300"
+      },
+      "101": {
+        "fraction": "26177176028737388343837065555313171884761364173816667/803469022129495137770981046170581301261101496891396417650688",
+        "about": "3.258e-08",
+        "whole_key": "0.999998"
+      }
+    },
+    "honest_session_rejected": {
+      "fraction": "160872481949874916655664153668501974374115756387/365375409332725729550921208179070754913983135744",
+      "about": "0.4403"
+    },
+    "tampered_session_accepted": {
+      "fraction": "3456518210364385963497173341/365375409332725729550921208179070754913983135744",
+      "about": "9.46e-21"
+    },
+    "rejections_in_a_row": {
+      "1": {
+        "about": "0.4403",
+        "whole_x": "0.000000"
+      },
+      "4": {
+        "about": "0.03758",
+        "whole_x": "0.296995"
+      },
+      "20": {
+        "about": "7.496e-08",
+        "whole_x": "0.999998"
+      }
+    }
+  }
+}

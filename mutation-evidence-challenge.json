@@ -1,0 +1,454 @@
+{
+  "recordedAt": "2026-12-22T13:32:52.463Z",
+  "testFile": "src/challenge/hb-key-recovery.test.ts",
+  "sourceSha256": "5c234fc2c400dc9238510e0619a962081707a8971e5ce1e39e5e05187fb26268",
+  "baselineArtifactSha256": "9e0b958ad218cebd1ab13f7086f5704e5bba11e887a89b4453b0e21328b67d27",
+  "restoredArtifactSha256": "9e0b958ad218cebd1ab13f7086f5704e5bba11e887a89b4453b0e21328b67d27",
+  "mutations": [
+    {
+      "name": "an HB key with one wrong bit wins",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "bf6d6464e4c8c9af5ed5186f4574f8780631c23d72df319cb37203a34498c61d",
+      "failedTest": "needs all bits of x, and in HB+ all bits of y too, each on its own"
+    },
+    {
+      "name": "every HB key wins",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "2ae8a8c111c6082e080fbb930c093dca3494e42eb37b5c06816ac51bf5e49e10",
+      "failedTest": "needs all bits of x, and in HB+ all bits of y too, each on its own"
+    },
+    {
+      "name": "x is not needed against HB+",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "8f087b29b92bfc4709d65be454c6c9affac42aa27ad3444978998c8ba517130a",
+      "failedTest": "needs all bits of x, and in HB+ all bits of y too, each on its own"
+    },
+    {
+      "name": "y is not needed against HB+",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "609ef51bd8f47338134c4b917a89507be9db3c5678f07c7d1af71df76c768c22",
+      "failedTest": "needs all bits of x, and in HB+ all bits of y too, each on its own"
+    },
+    {
+      "name": "one right secret is enough against HB+",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "6e22df3aa08a85e05ba1feae33ffd5cd6a128808e999d4a75b375fae060202dd",
+      "failedTest": "needs all bits of x, and in HB+ all bits of y too, each on its own"
+    },
+    {
+      "name": "x and y are swapped in the answer",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "3980eac1dd5ce36dc4ff36ba16d89db485a6cef8be4b660f8088c07498cc567c",
+      "failedTest": "needs all bits of x, and in HB+ all bits of y too, each on its own"
+    },
+    {
+      "name": "y is compared with x",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "e72e3d38a5b34863ebcb7f2c19564d9dc13c047ab0e4c495bbfedb9459d6a599",
+      "failedTest": "needs all bits of x, and in HB+ all bits of y too, each on its own"
+    },
+    {
+      "name": "the HB result is not passed on",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "c224fdade3328e052f05b1e78512592befa3722c6ba6eb87232c5d53cad0433e",
+      "failedTest": "is lost with one reply for each bit, one session for each bit, and the HB attack on HB+"
+    },
+    {
+      "name": "the HB+ result is not passed on",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "f106df6483306fd9fa9e509695be31b2d30abe143ea242743671c06797b1b47a",
+      "failedTest": "is lost with one reply for each bit, one session for each bit, and the HB attack on HB+"
+    },
+    {
+      "name": "the vectors have 32 bits",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "ad816948f1b1fba26e766f9c37e2259dfa628d2ed873b6003d0af81d5852250c",
+      "failedTest": "pins the sizes, the limits and the methods of both games"
+    },
+    {
+      "name": "the noise rate is 1/8",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "9bce0783e0a3d8df3d64bbcfd5bcda93a0793b94ae207f099adc6da747c526ad",
+      "failedTest": "pins the sizes, the limits and the methods of both games"
+    },
+    {
+      "name": "the reader accepts 21 failed checks",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "b61ac689728c832b26b9cf75dff8b6e4c5635b424f562dc998a74660719ad4fe",
+      "failedTest": "accepts and rejects the tampered sessions of the fixture"
+    },
+    {
+      "name": "the reader accepts only 19 failed checks",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "84e704b9221792bad81435a02ab5f4f3d2268cf1177e4fb9ac7a4c53ff5b3d06",
+      "failedTest": "accepts and rejects the tampered sessions of the fixture"
+    },
+    {
+      "name": "a session has 79 rounds",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "06148c2866960aaf5d516690f6fa27bbc7fa7fd64af526b1e164afb75db07eb1",
+      "failedTest": "accepts and rejects the tampered sessions of the fixture"
+    },
+    {
+      "name": "the tag gets another challenge than the program sent",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "58cadab4a92fad9298725f67ae9817283e0a5c8ad8455bceb846e41e5faa59f7",
+      "failedTest": "sends the tag replies that the fixture gives"
+    },
+    {
+      "name": "one reply is missing",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "0252509fdf2a545cf99a79d38acc31f251a24861523c0e0c5e21ca44a0d9c84a",
+      "failedTest": "sends the tag replies that the fixture gives"
+    },
+    {
+      "name": "delta never reaches the challenge",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "d8c869a03d9772ccec84db695fac4c6b7cb0ef0c0c9b2e1a663b4697297caed9",
+      "failedTest": "accepts and rejects the tampered sessions of the fixture"
+    },
+    {
+      "name": "all sessions of one call share one decision",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "64e16a005e3185315392c2f9def04d4bf10d1777c4b59f42c1df62825321a9c0",
+      "failedTest": "accepts and rejects the tampered sessions of the fixture"
+    },
+    {
+      "name": "the false tag answers with b instead of x",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "6800905517cb826c15a801b649054b0dd5d8a9e553f5af5b442e5757179aaab7",
+      "failedTest": "accepts and rejects the false tag of the fixture"
+    },
+    {
+      "name": "the false tag sends x instead of b",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "d37275dc693421eb9e45eb56a1d9f84e5425781789949d0ea8e8f3c5eb5f4d62",
+      "failedTest": "accepts and rejects the false tag of the fixture"
+    },
+    {
+      "name": "the reader accepts every false tag",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "53cca720b5dd34a442af2bf7e8db3d7fd173a57fa34ca5f28da791e3657b4751",
+      "failedTest": "accepts and rejects the false tag of the fixture"
+    },
+    {
+      "name": "every HB tag has the same x",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "1b0267e98bae1f0af6124ec61319bb76186dbca6733f94e7232c971f78105121",
+      "failedTest": "makes new keys and new noise for every game"
+    },
+    {
+      "name": "every HB+ tag has the same x",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "afedfcb8496c709e00a4824bac465566477e8428b4113b91f921feae512c4cff",
+      "failedTest": "makes new keys and new noise for every game"
+    },
+    {
+      "name": "every HB+ tag has the same y",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "de39b313a7d51dc558d2e34e040a711a341b81e4312ec2c98504e374abb7f3fd",
+      "failedTest": "makes new keys and new noise for every game"
+    },
+    {
+      "name": "x and y are the same secret",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "9eb75a7a4ea759d944443554c38f3c9a6d10a33d938cbf1f49968ec6e8f3d415",
+      "failedTest": "makes new keys and new noise for every game"
+    },
+    {
+      "name": "every HB game has the same noise",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "7d2ba8ea2c2942482eed43162312ee9f92e168e9a6699b23534fd123280051cf",
+      "failedTest": "makes new keys and new noise for every game"
+    },
+    {
+      "name": "every HB+ game has the same noise",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "c5335eb0b03f9f4ea4c766387fddda7c4845f5c8550ad5c7c2566d75d0f59c59",
+      "failedTest": "makes new keys and new noise for every game"
+    },
+    {
+      "name": "every HB+ game has the same vectors b",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "485aa1c6abe8c01521bb5f29a909158a8b184a3ff61a7ffd02eac6ef17b99183",
+      "failedTest": "makes new keys and new noise for every game"
+    },
+    {
+      "name": "the HB tag adds no noise",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "3b4ff87da31fece08a3ea723389b69b4fad9e7ebc49a85f5e73258614eb2bbc9",
+      "failedTest": "makes new keys and new noise for every game"
+    },
+    {
+      "name": "the HB+ tag adds no noise",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "ebb303a3c6acaa2c46ea9cc9cb8fe9cde8b3ce66a90bb1f3e682b63b08a674fc",
+      "failedTest": "rejects an honest HB+ session as often as the exhibits do"
+    },
+    {
+      "name": "the second game asks an HB tag, so the first attack works there",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "9d74cb08e41447c353e2a16b03499345edaa14afcc42aab4a487bb3531452851",
+      "failedTest": "makes new keys and new noise for every game"
+    },
+    {
+      "name": "one value is enough for a call",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "74a5fdbecd9c16d8278cee6a2e371bcea69ecd2e5f81b4728f9679d10724a402",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "a third value is ignored",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "3b51cc5ec8dc42f12b60857c52e175e77bf00cd0deae1459ebe14c5aa7f2acae",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "a call does not need a list of values",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "401d1f30dd2c35e2ca55e451933293348a967356ecd96b1d01be5c5dcb2a1cb8",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "the error shows another call as its example",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "2e64fb5aa53451568226c311cb98a3b02c2098e2389149bdb789fb1c85ce093e",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "a vector may have another type",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "881ecbdb3853a42d8aa69c18dbfe213a5b6b37a369ed7140aabc81119b6554c9",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "a vector may be shorter",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "fa92d780aa73089d9b4babb069425a56ac779e7875c3f9b228acfaf445eae224",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "a vector may be longer",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "73cf5c03e65cfbdcadbccb205f2881e95618eeeba5d20ea3659cb70cb58bbd1b",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "times may be another type",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "8fd6f85b6e61db9aa82cf057d8930b955d12b35652c54b13bc0db6962b4832e3",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "times may be a fraction",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "ca41a36aeac01abca0be2b5ccba60ac7024113122b123ffe5511f1982df33b97",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "times may be 0",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "e52c279cbe1d1a607b4ad2986e75d0cad64d40e2a65db88119669a2ca0816216",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "times may be 1,001",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "47a1759e10d5d7a70db957a9bfc3f954ed378bbd77bc25ecf3b46b27bf698a67",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "times stops at 999",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "01a65fdcfe1fe622300ee4295fcabe1e62923518154ab35ee0ffd3493c202340",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "b is called delta in the error",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "50ca8758473d6e8ad78215a8bbc8e3156216fa72ebf6a7fed3167529c0035a08",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "x of the false tag is called b in the error",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "d7161e7e3588800154673285855808dce49f20504e858992706a480ebdc53314",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "delta is called challenge in the error",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "d1875a45338b2901d1a004a3e07eff6bc15ef6f1398e35cb10017617df092d7b",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "the answer may have another type",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "eba583b9f065c2a93a6da2660f7ffa5ec89fc78aa12fd3b9554650e5dfd7c0fd",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "the answer may be shorter",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "de14b16f4bbbc63d401095115be24a5c905c91f9565ac68b591c8c0d375a514c",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "the answer may be longer",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "464e6fb2c9511f3cb878a613d08464f78b121e2c75e22d9ad2b6f4df500e5fee",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "the HB+ game wants 8 bytes",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "c7b1202013587899b2556edd8051a76e96a14d100f7a3470ed72dedefc915d08",
+      "failedTest": "decides the unusual calls and answers in the shared table as the kit does"
+    },
+    {
+      "name": "a game allows 1,001 calls",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "fcddd6bf9c99f21f672ed437922b1fe4dae1c916ba7f2d0e849869bbefe28e9e",
+      "failedTest": "pins the sizes, the limits and the methods of both games"
+    },
+    {
+      "name": "a call allows 2,000 times",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "7a83daa53c31367940aa6e8255f4ba6a918362279fe7321608c3608e0b8bf60a",
+      "failedTest": "pins the sizes, the limits and the methods of both games"
+    },
+    {
+      "name": "a game allows 65,000 replies",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "8174e5d403a10f0fbd5bf5a9e1bf859c3b4f9d8fa9f17724e78bd8d21c5458cd",
+      "failedTest": "pins the sizes, the limits and the methods of both games"
+    },
+    {
+      "name": "a game allows 14,000 sessions",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "12e17b30c99e21c40ec89f7e19073ce7fd855d9bf449abf3e36458dec0280038",
+      "failedTest": "pins the sizes, the limits and the methods of both games"
+    },
+    {
+      "name": "the totals are never compared with their limit",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "34f4485a65aa91cdb4852879484e3a1953bd9752cd8469ae87708a83c713a130",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "the totals stop one step early",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "936cf78b7a9da9b629bbf322b2ffc9f70146075dd8a12a29d6ac049e188e58a9",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "only the last call counts",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "3f201d23f3412e897a82721a977986e51cf9db22cfdbd3e3b5bf1f16c96dc66b",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "replies are not counted",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "6f802b4e8b1756a1e66e12a0ca2cb13b6a47655fbd5de715649f867924837e97",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "tampered sessions are not counted",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "943836e2cb6a4ce5162b13c282bffab2964f3637b85c7fef1fe6ae70f03a001f",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "a call to tamper counts as one session",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "3d050365fa99e1a98381456544e6fb561120b277da8e592d13bbc1cdad241922",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "false-tag sessions are not counted",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "338b4767b600cbf8c00b3d8138141805b34d4f9615e006c57256eb5af08eb910",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "calls to ask_tag are free",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "3e3f80751293cdebd834edb3d1b7a39719047dee74a46383a311e1f57a27745b",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "calls to tamper are free",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "19617e4eb32cc53a346171358d99f1799098376f850ff58550885b046da302bf",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "calls to false_tag are free",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "49baa4c9289b3f8cff621f4cba3feb6153103abc8c54251a15d85c191178d245",
+      "failedTest": "ends a game above the limits for replies, sessions and calls, and not one step earlier"
+    },
+    {
+      "name": "a right x with a wrong y counts as recovered in the text",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "d988d1cb5aa5da22dc09ed0403bf7738576467a3e8de6221a8663d740e938969",
+      "failedTest": "names the first part of the key that is not right, in plain words"
+    },
+    {
+      "name": "one wrong bit is written as many",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "5bfae6912b9d924cd96191874dd957436b7fb5e3021c0f61034f6de509816319",
+      "failedTest": "names the first part of the key that is not right, in plain words"
+    },
+    {
+      "name": "the number of wrong bits of a guess is not half",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "e183e4b610ac1b5031ffc3be765f8bc1b7ed9c4763a2655b17232fdf3032bbc8",
+      "failedTest": "names the first part of the key that is not right, in plain words"
+    },
+    {
+      "name": "the win over HB says HB+",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "9687afb2fc9cd6c1c8a41393ec8cdea8e0d26af40b3afe465559d3c91aab76b8",
+      "failedTest": "names the first part of the key that is not right, in plain words"
+    },
+    {
+      "name": "the record shows the returned x as the real x",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "75c4bc08f316e4dd0725e0ea5efd5d7b634e2a86cc0483a632b3014e494396b0",
+      "failedTest": "records the returned key, the real key and what the program used"
+    },
+    {
+      "name": "the record shows the real x as the returned x",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "d961d69b39a45d74a8289ae63a9f53ed8c60e74f9dd841d60293fcc9def58f5b",
+      "failedTest": "records the returned key, the real key and what the program used"
+    },
+    {
+      "name": "the replies of a game are written as sessions",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "c55f2fef7f3dde82fb48aad275ecccfbb935f6032b9e9c19ba4547376fdc98a5",
+      "failedTest": "is won by the majority vote against HB in fresh games"
+    },
+    {
+      "name": "the record shows x as y",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "c9cfc67f145402738213a3e258bb0b868ea8255640d2b15c291a5a68c946e2b2",
+      "failedTest": "records the returned key, the real key and what the program used"
+    },
+    {
+      "name": "a key with zero bytes in front is written short",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "cdf1ce5386c433dd830b6aea3dadbbf7a3e58bc9ce8f732a33f53d4671d0170c",
+      "failedTest": "records the returned key, the real key and what the program used"
+    },
+    {
+      "name": "the record gives no number of sessions",
+      "file": "src/challenge/hb-key-recovery.ts",
+      "artifactSha256": "04d72c579f04bae1d2cd7b6bcb50af85d597a5eb38c2dbd41988b3ea160fecc9",
+      "failedTest": "records the returned key, the real key and what the program used"
+    }
+  ],
+  "allKilled": true
+}

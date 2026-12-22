@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from '@playwright/test';
 
 /**
@@ -16,8 +17,9 @@ export default defineConfig({
   // clears the observation sink and globalTeardown fails the run if any recorded
   // §4.1c kill never executed its assertion. Deleting either line turns that off,
   // which is why the teardown treats a MISSING sink as a failure.
-  globalSetup: './e2e/global-setup.ts',
-  globalTeardown: './e2e/global-teardown.ts',
+  // Absolute paths, so that a config that wraps this one finds the same two files.
+  globalSetup: fileURLToPath(new URL('./e2e/global-setup.ts', import.meta.url)),
+  globalTeardown: fileURLToPath(new URL('./e2e/global-teardown.ts', import.meta.url)),
   fullyParallel: false,
   timeout: 180_000,
   expect: { timeout: 20_000 },

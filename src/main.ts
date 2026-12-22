@@ -6,8 +6,9 @@ import { renderHBPlusStops } from './ui/panel-hbplus-stops';
 import { renderMitm } from './ui/panel-mitm';
 import { renderNegative } from './ui/panel-negative';
 import { renderEavesdrop } from './ui/panel-eavesdrop';
+import { mountNoisyParityChallenge } from './student-challenge';
 
-type PanelKey = 'byhand' | 'auth' | 'breakhb' | 'hbplus' | 'mitm' | 'negative' | 'eavesdrop';
+type PanelKey = 'byhand' | 'auth' | 'breakhb' | 'hbplus' | 'mitm' | 'negative' | 'eavesdrop' | 'challenge';
 
 const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   byhand: renderByHand,
@@ -17,6 +18,8 @@ const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   mitm: renderMitm,
   negative: renderNegative,
   eavesdrop: renderEavesdrop,
+  // Mounted once, when the tab opens for the first time. A student's program survives a change of tab.
+  challenge: () => { mountNoisyParityChallenge(document.getElementById('challenge') as HTMLElement); },
 };
 
 const rendered = new Set<PanelKey>();
@@ -42,10 +45,37 @@ function selectTab(key: PanelKey): void {
   ensureRendered(key);
 }
 
+/** Old names of the Challenge link; each one opens the Challenge tab. */
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
+const isSharedLink = (): boolean => location.hash.startsWith('#share=');
+const setHash = (hash: string): void => history.replaceState(null, '', `${location.pathname}${location.search}${hash}`);
+
+/** Opening the Challenge by hand puts #challenge in the address, and any other tab takes it out. */
+function openTabByHand(key: PanelKey): void {
+  if (key === 'challenge') {
+    if (location.hash !== '#challenge') setHash('#challenge');
+  } else if (isSharedLink() || CHALLENGE_HASHES.includes(location.hash)) {
+    setHash('');
+  }
+  selectTab(key);
+}
+
+/**
+ * #challenge, the two older names for it, and shared-program links (#share=...) open the Challenge
+ * tab, at page load and on every hash change. The older names become #challenge.
+ */
+function openChallengeFromHash(): boolean {
+  if (!isSharedLink() && !CHALLENGE_HASHES.includes(location.hash)) return false;
+  if (!isSharedLink() && location.hash !== '#challenge') setHash('#challenge');
+  selectTab('challenge');
+  requestAnimationFrame(() => panelEl('challenge').scrollIntoView({ block: 'start' }));
+  return true;
+}
+
 function wireTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectTab(tab.dataset.panel as PanelKey));
+    tab.addEventListener('click', () => openTabByHand(tab.dataset.panel as PanelKey));
     tab.addEventListener('keydown', (e) => {
       let next = -1;
       if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
@@ -55,11 +85,12 @@ function wireTabs(): void {
       if (next >= 0) {
         e.preventDefault();
         tabs[next].focus();
-        selectTab(tabs[next].dataset.panel as PanelKey);
+        openTabByHand(tabs[next].dataset.panel as PanelKey);
       }
     });
   });
 }
 
 wireTabs();
-selectTab('byhand');
+if (!openChallengeFromHash()) selectTab('byhand');
+window.addEventListener('hashchange', openChallengeFromHash);

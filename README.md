@@ -17,6 +17,8 @@ The **security model** is tag authentication against an eavesdropper (HB) or an 
 
 Every protocol operation, every attack, the exact binomial error rates, and the Gaussian elimination are **hand-rolled** and inspectable in `src/lpn/` and `src/attack/`; there is no cryptographic dependency, because every part is the teaching subject. The one source of randomness is `crypto.getRandomValues`; `Math.random` appears nowhere.
 
+In the **Challenge**, students write both attacks themselves in Python, run them in the page, and measure how often they recover the key. Every game makes a new simulated tag with new random secrets.
+
 ## Exhibits
 
 1. **One round, by hand** — `k = 8`, hand-checkable secrets. See `a`, `x`, the bitwise AND, the parity, the noise coin, the reply, and the reader's check for HB and then HB+, bit by bit.
@@ -26,6 +28,44 @@ Every protocol operation, every attack, the exact binomial error rates, and the 
 5. **Break HB+ in the middle** — The centerpiece. Tamper with one bit of every challenge, watch an ordinary-looking session end ACCEPT or REJECT, and see one more bit of `x` fill in while the reader sees nothing unusual. Single-bit δ's recover `x`; then a false tag reads off `y`; then `b = 0` impersonates.
 6. **What the proof covered** — The negative-claim exhibit: a single tampered session that every check calls a success, and that still leaked a key bit.
 7. **Why not just listen?** — A passive eavesdropper at toy size only: exhaustive search over all `2^k` candidates for `k ≤ 16`, the work doubling with each added bit, with a plain statement that this is hopeless at `k = 224` and that the better published algorithms (BKW and successors) are named, not built.
+8. **Challenge** — Write the key recovery for HB, and then the one for HB+, in Python. Predict how often your program wins, then measure it.
+
+## Challenge: Recover the Tag's Key in Python
+
+The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-noisy-parity/#challenge) lets students write and run Python in the page. It has two exercises, at advanced level. Every game makes a new tag with new random secrets of 64 bits. The noise is 1 with probability 1/4. An HB+ session has 80 rounds, and the reader accepts when at most 20 checks fail, as in the exhibits.
+
+| | 1. Malicious reader (HB) | 2. Man in the middle (HB+) |
+| --- | --- | --- |
+| **The program may call** | `ask_tag(challenge, times)`: send one challenge several times and get the list of replies | `tamper(delta, times)`: change every challenge by delta in several sessions, and see which ones the reader accepted. `false_tag(b, x)`: play the tag in one session with the reply `a·x`. `ask_tag(challenge, times)`: as in exercise 1, but this tag also uses a new `b` for each reply |
+| **It must return** | x, 8 bytes | x and then y, 16 bytes |
+| **It wins when** | all 64 bits of x are right | all 64 bits of x and all 64 bits of y are right |
+| **Limits in one game** | 6,500 replies, 1,000 calls | 1,400 sessions, 6,500 replies, 1,000 calls |
+
+The error of each attack follows from the binomial distribution, so students can calculate the success rate first and then measure it. The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval.
+
+**Exercise 1.** The program asks for each bit of x with a challenge that has a single 1, and takes a majority vote over n replies. One vote is wrong with probability `e(n) = P[more than n/2 of n replies are changed]`, and the key is right with probability `(1 − e(n))^64`.
+
+| Replies for each bit | One vote is wrong | The whole key is right |
+| --- | --- | --- |
+| 1 (the control) | 0.25 | 1.0 × 10^-8 |
+| 15 | 0.0173 | 32.7% |
+| 101 (the worked solution) | 3.3 × 10^-8 | 99.9998% |
+
+**Exercise 2.** A majority vote is a bad rule here, because the reader also rejects 44% of the honest sessions. If the tested bit of x is 1, the reader accepts only about 1 session in 10^20. So one accepted session is enough to know that the bit is 0. Only m rejected sessions in a row are read as a 1, and for a bit that is 0 this happens with probability `0.4403^m`. When x is known, a false tag reads y with one session for each bit and makes no error.
+
+| Sessions for each bit of x | A 0 is read as a 1 | The whole key is right |
+| --- | --- | --- |
+| 1 (the control) | 0.44 | 1.2 × 10^-7 |
+| 4 | 0.0376 | 29.7% |
+| 20 (the worked solution) | 7.5 × 10^-8 | 99.9998% |
+
+The program from exercise 1 can also run against the HB+ tag, with eight zero bytes in place of y. It wins no game, because the new `b` makes every reply a fair coin.
+
+The browser tests run the starters, the worked solutions, the two controls, and the first attack against HB+. They require 10 of 10 wins for the solutions and no win for the others. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win.
+
+The tags, the reader, the noise and the false tag are the same code that the exhibits use, in `src/lpn/` and `src/attack/`. The rules of the game are in [`src/challenge/hb-key-recovery.ts`](src/challenge/hb-key-recovery.ts). Python runs in the browser with Pyodide, which is served from this site and is loaded only when you first run a program.
+
+**Python kit.** The panel links to `noisy-parity-python-kit.zip`, which plays the same games on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -57,10 +97,11 @@ Quantum computers already exist. Even a fault-tolerant machine can be too small 
 npm install
 npm run dev          # http://localhost:5173/crypto-lab-noisy-parity/
 npm run build        # typecheck + production build to dist/
-npm test             # unit tests incl. the acceptance-check KAT stand-ins
-npm run test:a11y    # WCAG 2.1 AA axe gate, dark theme (builds first)
+npm test             # tests of the Python kit, then the unit tests incl. the acceptance-check KAT stand-ins
+npm run test:a11y    # every browser test: the WCAG 2.1 AA axe gate, the claims and the Challenge (builds first)
 npm run test:claims  # the §4.1b claims suite and §4.1c verdict suite
 npm run test:mutations # the §4.1c mutation ledger (applies 8 patches, confirms each kill)
+npm run test:challenge-mutations # proves that the Challenge tests notice a broken rule
 ```
 
 ## Related Demos
@@ -81,13 +122,15 @@ There are **no published test vectors** for HB or HB+ — no RFC, no FIPS, no CS
 
 The sources read for these values are Gilbert–Robshaw–Sibert, *An Active Attack Against HB+* (IACR ePrint [2005/237](https://eprint.iacr.org/2005/237), also Electronics Letters 41(21):1169–1170, 2005) and Gilbert–Robshaw–Seurin, *HB#* (IACR ePrint [2008/028](https://eprint.iacr.org/2008/028), EUROCRYPT 2008, LNCS 4965:361–378), with HB from Hopper–Blum (ASIACRYPT 2001, LNCS 2248:52–66) and HB+ from Juels–Weis (CRYPTO 2005, LNCS 3621:293–308).
 
-- **Accessibility gate** — `@axe-core/playwright` scans the production build for **zero** WCAG 2.1 A/AA violations, driving every exhibit through its verdict, refusal and retirement states at desktop and phone width ([`e2e/a11y.spec.ts`](e2e/a11y.spec.ts)). Non-text contrast (1.4.11) and reflow (1.4.10) are measured by dedicated oracles axe has no rule for.
+- **The Challenge** — 16 unit tests ([`src/challenge/hb-key-recovery.test.ts`](src/challenge/hb-key-recovery.test.ts)) and 16 tests of the Python kit ([`python/tests/test_kit.py`](python/tests/test_kit.py)) check the page and the kit against the same two files. [`python/fixtures/hb-key-recovery.json`](python/fixtures/hb-key-recovery.json) holds replies, reader decisions and exact error rates from a separate script that shares no code with either of them. [`python/fixtures/calls-and-answers.json`](python/fixtures/calls-and-answers.json) lists unusual calls and answers that both must decide alike. 19 browser tests run real Python in the page ([`e2e/challenge.spec.ts`](e2e/challenge.spec.ts), [`e2e/challenge-tab.spec.ts`](e2e/challenge-tab.spec.ts)). `npm run test:challenge-mutations` puts 74 deliberate mistakes into the rules, one at a time, and each one makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
+
+- **Accessibility gate** — `@axe-core/playwright` scans the production build for **zero** WCAG 2.1 A/AA violations, driving every exhibit through its verdict, refusal and retirement states, and the Challenge through a finished and a stopped run, at desktop and phone width ([`e2e/a11y.spec.ts`](e2e/a11y.spec.ts)). Non-text contrast (1.4.11) and reflow (1.4.10) are measured by dedicated oracles axe has no rule for.
 - **Claims and verdicts** — [`e2e/claims.spec.ts`](e2e/claims.spec.ts) re-derives each displayed probability from the values on screen and checks every count against the rows it summarizes; [`e2e/verdicts.spec.ts`](e2e/verdicts.spec.ts) pins each rendered verdict. Eight recorded source mutations ([`mutations/registry.json`](mutations/registry.json)) each break the mechanism behind a verdict, and `npm run test:mutations` confirms every one is killed by its owning test.
 - **Gated CI and deployment** — [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs the unit tests, the build, and the a11y gate before any deploy; pull requests are tested but never published; Dependabot bumps auto-merge only after that same gate goes green.
 
 ## Performance
 
-All arithmetic runs in the browser. The full man-in-the-middle recovery of a 224-bit `x` at `m = 16` runs about 2,000 tampered sessions of 80 rounds each in well under a second; the toy exhaustive search is capped at `k = 16` (65,536 candidates) so it stays instant. There is no backend and no network I/O after the static load.
+All arithmetic runs in the browser. The full man-in-the-middle recovery of a 224-bit `x` at `m = 16` runs about 2,000 tampered sessions of 80 rounds each in well under a second; the toy exhaustive search is capped at `k = 16` (65,536 candidates) so it stays instant. There is no backend and no network I/O after the static load, except that the Challenge loads Python from this site when you first run a program.
 
 ---
 

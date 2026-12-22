@@ -13,3 +13,4 @@ _MASTER-TEMPLATE.md
 CRYPTO-LAB-TEMPLATE*.md
 # The user asked that the brief not travel in the repo.
 brief.md
+__pycache__/
