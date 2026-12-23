@@ -75,7 +75,12 @@ function openChallengeFromHash(): boolean {
 function wireTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => openTabByHand(tab.dataset.panel as PanelKey));
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.panel as PanelKey;
+      openTabByHand(key);
+      // The panel's top comes to rest just under the sticky top bar (its scroll-margin-top).
+      panelEl(key).scrollIntoView({ block: 'start' });
+    });
     tab.addEventListener('keydown', (e) => {
       let next = -1;
       if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;

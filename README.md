@@ -127,12 +127,6 @@ The sources read for these values are Gilbert–Robshaw–Sibert, *An Active Att
 
 All arithmetic runs in the browser. The full man-in-the-middle recovery of a 224-bit `x` at `m = 16` runs about 2,000 tampered sessions of 80 rounds each in well under a second; the toy exhaustive search is capped at `k = 16` (65,536 candidates) so it stays instant. There is no backend and no network I/O after the static load, except that the Challenge loads Python from this site when you first run a program.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -160,3 +154,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
