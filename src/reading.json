@@ -21,7 +21,7 @@
     "catalogId": "EP2005-0461",
     "checkedUtc": "2026-12-23",
     "label": "Security proofs for HB and HB+",
-    "note": "Revisits the security proofs of HB, against eavesdroppers, and of HB+, against active attacks, for sessions run in parallel or concurrently; read it for exactly which active attacker the HB+ proof covers, the model that exhibit 6 shows a man in the middle stepping outside."
+    "note": "Security of HB and HB+ when sessions run in parallel or concurrently; read it beside exhibit 6, which shows what the attacker model of the HB+ security proof leaves out."
   },
   {
     "doi": "10.1049/el:20052622",
@@ -37,7 +37,7 @@
     "catalogId": "EP2008-0028",
     "checkedUtc": "2026-12-23",
     "label": "HB#, the repair of HB+",
-    "note": "The successor its authors designed to be more efficient than HB+ and to resist man-in-the-middle attacks such as the one in exhibit 5; the lab's false-reject and false-accept rates, shown in exhibit 2, are checked against this paper's Table 1."
+    "note": "Proposes random-HB#, provably resistant to a broader class of active attacks that includes the man-in-the-middle attack of exhibit 5, and HB#, its more practical variant; the lab's false-reject and false-accept rates, shown in exhibit 2, are checked against this paper's Table 1."
   },
   {
     "doi": "10.1007/978-3-540-89255-7_8",
@@ -45,7 +45,7 @@
     "catalogId": "CL15978",
     "checkedUtc": "2026-12-23",
     "label": "Man-in-the-middle attack on HB#",
-    "note": "A man-in-the-middle attack on HB#, the repair meant to stop the attack of exhibit 5, with its cost worked out; the lesson of exhibit 6, that a proof covers only the attacker it models, repeats one protocol later."
+    "note": "A man-in-the-middle attack on HB#, the repair designed to resist the attack of exhibit 5; the lesson of exhibit 6, that a proof covers only the attacker it models, repeats one protocol later."
   },
   {
     "doi": "10.1007/s12095-015-0149-2",
@@ -53,6 +53,6 @@
     "catalogId": "EP2015-0049",
     "checkedUtc": "2026-12-23",
     "label": "Passive attacks on LPN: BKW and its variants",
-    "note": "Implements and compares BKW and its variants for solving LPN, the algorithms that exhibit 7 names, but does not build, in place of its exhaustive search."
+    "note": "Implements and analyses BKW and its variants for solving LPN: the algorithms that exhibit 7 names but does not build, in place of its exhaustive search."
   }
 ]
