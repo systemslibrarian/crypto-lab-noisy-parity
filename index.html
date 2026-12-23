@@ -177,21 +177,33 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>HB authentication construction.</strong> Nicholas J. Hopper, Manuel Blum. Secure Human Identification Protocols. ASIACRYPT 2001, pp. 52–66, 2001. <a href="https://doi.org/10.1007/3-540-45682-1_4" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45682-1_4</a>. The original 2001 human-identification protocol construction.</li>
       <li><strong>HB+ authentication construction.</strong> Ari Juels, Stephen A. Weis. Authenticating Pervasive Devices with Human Protocols. CRYPTO 2005, pp. 293–308, 2005. <a href="https://doi.org/10.1007/11535218_18" target="_blank" rel="noopener noreferrer">doi:10.1007/11535218_18</a>. The 2005 HB+ protocol construction for resource-constrained authentication.</li>
+      <li><strong>Security proofs for HB and HB+.</strong> Jonathan Katz, Ji Sun Shin. Parallel and Concurrent Security of the HB and HB+ Protocols. EUROCRYPT 2006, pp. 73–87, 2006. <a href="https://doi.org/10.1007/11761679_6" target="_blank" rel="noopener noreferrer">doi:10.1007/11761679_6</a>. Revisits the security proofs of HB, against eavesdroppers, and of HB+, against active attacks, for sessions run in parallel or concurrently; read it for exactly which active attacker the HB+ proof covers, the model that exhibit 6 shows a man in the middle stepping outside.</li>
+      <li><strong>Man-in-the-middle attack on HB+.</strong> Henri Gilbert, Matthew J. B. Robshaw, Hervé Sibert. Active Attack Against HB+: A Provably Secure Lightweight Authentication Protocol. Electronics Letters 41(21), pp. 1169–1170, 2005. <a href="https://doi.org/10.1049/el:20052622" target="_blank" rel="noopener noreferrer">doi:10.1049/el:20052622</a>. HB+ had been claimed secure against both passive and active attacks; this letter gives a linear-time active attack against it. Exhibits 5 and 6 and Challenge exercise 2 run that attack, and the lab follows the paper&#39;s ePrint version (2005/237) for the malicious-reader break of HB in exhibit 3 as well.</li>
+      <li><strong>HB#, the repair of HB+.</strong> Henri Gilbert, Matthew J. B. Robshaw, Yannick Seurin. HB#: Increasing the Security and Efficiency of HB+. EUROCRYPT 2008, pp. 361–378, 2008. <a href="https://doi.org/10.1007/978-3-540-78967-3_21" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-78967-3_21</a>. The successor its authors designed to be more efficient than HB+ and to resist man-in-the-middle attacks such as the one in exhibit 5; the lab&#39;s false-reject and false-accept rates, shown in exhibit 2, are checked against this paper&#39;s Table 1.</li>
+      <li><strong>Man-in-the-middle attack on HB#.</strong> Khaled Ouafi, Raphael Overbeck, Serge Vaudenay. On the Security of HB# against a Man-in-the-Middle Attack. ASIACRYPT 2008, pp. 108–124, 2008. <a href="https://doi.org/10.1007/978-3-540-89255-7_8" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-89255-7_8</a>. A man-in-the-middle attack on HB#, the repair meant to stop the attack of exhibit 5, with its cost worked out; the lesson of exhibit 6, that a proof covers only the attacker it models, repeats one protocol later.</li>
+      <li><strong>Passive attacks on LPN: BKW and its variants.</strong> Sonia Bogos, Florian Tramèr, Serge Vaudenay. On Solving LPN Using BKW and Variants: Implementation and Analysis. Cryptography and Communications 8(3), pp. 331–369; published online 2015. <a href="https://doi.org/10.1007/s12095-015-0149-2" target="_blank" rel="noopener noreferrer">doi:10.1007/s12095-015-0149-2</a>. Implements and compares BKW and its variants for solving LPN, the algorithms that exhibit 7 names, but does not build, in place of its exhaustive search.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-protocol-checker/">Protocol Checker</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bike-vault/">BIKE Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/">DH MITM</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
-        <p class="footer-links">
-          Related demos:
-          <a href="https://systemslibrarian.github.io/crypto-lab-bike-vault/" target="_blank" rel="noopener noreferrer">crypto-lab-bike-vault</a> ·
-          <a href="https://systemslibrarian.github.io/crypto-lab-protocol-checker/" target="_blank" rel="noopener noreferrer">crypto-lab-protocol-checker</a>
-        </p>
         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
       </footer>
     </div>

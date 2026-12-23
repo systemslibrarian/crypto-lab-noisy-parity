@@ -104,11 +104,6 @@ npm run test:mutations # the §4.1c mutation ledger (applies 8 patches, confirms
 npm run test:challenge-mutations # proves that the Challenge tests notice a broken rule
 ```
 
-## Related Demos
-
-- [crypto-lab-bike-vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/) — the LPN / syndrome-decoding hardness assumption behind code-based KEMs, explained in prose.
-- [crypto-lab-protocol-checker](https://systemslibrarian.github.io/crypto-lab-protocol-checker/) — attacks a protocol only reveals once you search outside its stated model, the same lesson exhibit 6 teaches for HB+.
-
 ## Build & Verify
 
 There are **no published test vectors** for HB or HB+ — no RFC, no FIPS, no CSV. What stands in for them are the acceptance values the brief derived independently of any code, and the tests assert the implementation against those:
@@ -142,9 +137,26 @@ All arithmetic runs in the browser. The full man-in-the-middle recovery of a 224
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **HB authentication construction.** Nicholas J. Hopper, Manuel Blum. Secure Human Identification Protocols. ASIACRYPT 2001, pp. 52–66, 2001. [doi:10.1007/3-540-45682-1_4](https://doi.org/10.1007/3-540-45682-1_4). The original 2001 human-identification protocol construction.
 - **HB+ authentication construction.** Ari Juels, Stephen A. Weis. Authenticating Pervasive Devices with Human Protocols. CRYPTO 2005, pp. 293–308, 2005. [doi:10.1007/11535218_18](https://doi.org/10.1007/11535218_18). The 2005 HB+ protocol construction for resource-constrained authentication.
+- **Security proofs for HB and HB+.** Jonathan Katz, Ji Sun Shin. Parallel and Concurrent Security of the HB and HB+ Protocols. EUROCRYPT 2006, pp. 73–87, 2006. [doi:10.1007/11761679_6](https://doi.org/10.1007/11761679_6). Revisits the security proofs of HB, against eavesdroppers, and of HB+, against active attacks, for sessions run in parallel or concurrently; read it for exactly which active attacker the HB+ proof covers, the model that exhibit 6 shows a man in the middle stepping outside.
+- **Man-in-the-middle attack on HB+.** Henri Gilbert, Matthew J. B. Robshaw, Hervé Sibert. Active Attack Against HB+: A Provably Secure Lightweight Authentication Protocol. Electronics Letters 41(21), pp. 1169–1170, 2005. [doi:10.1049/el:20052622](https://doi.org/10.1049/el:20052622). HB+ had been claimed secure against both passive and active attacks; this letter gives a linear-time active attack against it. Exhibits 5 and 6 and Challenge exercise 2 run that attack, and the lab follows the paper's ePrint version (2005/237) for the malicious-reader break of HB in exhibit 3 as well.
+- **HB#, the repair of HB+.** Henri Gilbert, Matthew J. B. Robshaw, Yannick Seurin. HB#: Increasing the Security and Efficiency of HB+. EUROCRYPT 2008, pp. 361–378, 2008. [doi:10.1007/978-3-540-78967-3_21](https://doi.org/10.1007/978-3-540-78967-3_21). The successor its authors designed to be more efficient than HB+ and to resist man-in-the-middle attacks such as the one in exhibit 5; the lab's false-reject and false-accept rates, shown in exhibit 2, are checked against this paper's Table 1.
+- **Man-in-the-middle attack on HB#.** Khaled Ouafi, Raphael Overbeck, Serge Vaudenay. On the Security of HB# against a Man-in-the-Middle Attack. ASIACRYPT 2008, pp. 108–124, 2008. [doi:10.1007/978-3-540-89255-7_8](https://doi.org/10.1007/978-3-540-89255-7_8). A man-in-the-middle attack on HB#, the repair meant to stop the attack of exhibit 5, with its cost worked out; the lesson of exhibit 6, that a proof covers only the attacker it models, repeats one protocol later.
+- **Passive attacks on LPN: BKW and its variants.** Sonia Bogos, Florian Tramèr, Serge Vaudenay. On Solving LPN Using BKW and Variants: Implementation and Analysis. Cryptography and Communications 8(3), pp. 331–369; published online 2015. [doi:10.1007/s12095-015-0149-2](https://doi.org/10.1007/s12095-015-0149-2). Implements and compares BKW and its variants for solving LPN, the algorithms that exhibit 7 names, but does not build, in place of its exhaustive search.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Protocol Checker](https://systemslibrarian.github.io/crypto-lab-protocol-checker/)
+- [BIKE Vault](https://systemslibrarian.github.io/crypto-lab-bike-vault/)
+- [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
+
+<!-- END GENERATED RELATED DEMOS -->

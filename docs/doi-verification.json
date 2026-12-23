@@ -37,6 +37,89 @@
       "catalogId": "CL14253",
       "catalogRowAtCheck": 38305,
       "citation": "Ari Juels, Stephen A. Weis. Authenticating Pervasive Devices with Human Protocols. CRYPTO 2005, pp. 293–308, 2005."
+    },
+    {
+      "doi": "10.1007/11761679_6",
+      "title": "Parallel and Concurrent Security of the HB and HB+ Protocols",
+      "authors": [
+        "Jonathan Katz",
+        "Ji Sun Shin"
+      ],
+      "year": 2006,
+      "publisher": "Springer Science+Business Media",
+      "venue": "EUROCRYPT 2006, pp. 73–87",
+      "catalogId": "EP2005-0461",
+      "yearNote": "The catalog row gives 2005, the year of the ePrint version; OpenAlex gives 2006, the year of the EUROCRYPT publication cited.",
+      "citation": "Jonathan Katz, Ji Sun Shin. Parallel and Concurrent Security of the HB and HB+ Protocols. EUROCRYPT 2006, pp. 73–87, 2006.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_6"
+    },
+    {
+      "doi": "10.1049/el:20052622",
+      "title": "Active attack against HB+: a provably secure lightweight authentication protocol",
+      "authors": [
+        "Henri Gilbert",
+        "Matthew J. B. Robshaw",
+        "Hervé Sibert"
+      ],
+      "year": 2005,
+      "publisher": "Institution of Engineering and Technology",
+      "venue": "Electronics Letters 41(21), pp. 1169–1170",
+      "catalogId": "EP2005-0237",
+      "titleNote": "The catalog row carries the ePrint title, which begins with \"An\"; OpenAlex gives the Electronics Letters title without it.",
+      "citation": "Henri Gilbert, Matthew J. B. Robshaw, Hervé Sibert. Active Attack Against HB+: A Provably Secure Lightweight Authentication Protocol. Electronics Letters 41(21), pp. 1169–1170, 2005.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1049/el:20052622"
+    },
+    {
+      "doi": "10.1007/978-3-540-78967-3_21",
+      "title": "HB#: Increasing the Security and Efficiency of HB+",
+      "authors": [
+        "Henri Gilbert",
+        "Matthew J. B. Robshaw",
+        "Yannick Seurin"
+      ],
+      "year": 2008,
+      "publisher": "Springer Nature",
+      "venue": "EUROCRYPT 2008, pp. 361–378",
+      "catalogId": "EP2008-0028",
+      "titleNote": "OpenAlex stores the title as \": Increasing the Security and Efficiency of\", with the two symbol-bearing names HB# and HB+ dropped; every remaining word matches the catalog title in order, and the year, first author and pages agree.",
+      "citation": "Henri Gilbert, Matthew J. B. Robshaw, Yannick Seurin. HB#: Increasing the Security and Efficiency of HB+. EUROCRYPT 2008, pp. 361–378, 2008.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-78967-3_21"
+    },
+    {
+      "doi": "10.1007/978-3-540-89255-7_8",
+      "title": "On the Security of HB# against a Man-in-the-Middle Attack",
+      "authors": [
+        "Khaled Ouafi",
+        "Raphael Overbeck",
+        "Serge Vaudenay"
+      ],
+      "year": 2008,
+      "publisher": "Springer Science+Business Media",
+      "venue": "ASIACRYPT 2008, pp. 108–124",
+      "catalogId": "CL15978",
+      "citation": "Khaled Ouafi, Raphael Overbeck, Serge Vaudenay. On the Security of HB# against a Man-in-the-Middle Attack. ASIACRYPT 2008, pp. 108–124, 2008.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-89255-7_8"
+    },
+    {
+      "doi": "10.1007/s12095-015-0149-2",
+      "title": "On solving LPN using BKW and variants: Implementation and analysis",
+      "authors": [
+        "Sonia Bogos",
+        "Florian Tramèr",
+        "Serge Vaudenay"
+      ],
+      "year": 2015,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Cryptography and Communications 8(3), pp. 331–369",
+      "catalogId": "EP2015-0049",
+      "titleNote": "OpenAlex spaces the letters of LPN and BKW (\"L P N\", \"B K W\"); the catalog title omits the subtitle.",
+      "citation": "Sonia Bogos, Florian Tramèr, Serge Vaudenay. On Solving LPN Using BKW and Variants: Implementation and Analysis. Cryptography and Communications 8(3), pp. 331–369; published online 2015.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s12095-015-0149-2"
     }
   ]
 }
