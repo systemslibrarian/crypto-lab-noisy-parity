@@ -51,11 +51,14 @@ in both of them, and 0 otherwise. The sign `⊕` is XOR.
 replies, and run 1,400 sessions (`tamper` and `false_tag` together).
 
 A call that breaks a rule ends the game as an error, as on the page, even when your program catches
-the error. The page also stops a program that needs more than 4 seconds for one game. The kit has no
-time limit.
+the error.
 
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
+
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
 
 ## What is in the kit
 
@@ -63,6 +66,7 @@ Add `--trials 20` to play more games.
 - `solutions/`: a worked answer for each exercise. Try it yourself first.
 - `oracle.py`: the tags, the honest reader and the rules of the games.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
