@@ -87,6 +87,16 @@ test.describe('displayed claims are true', () => {
     await expect(page.locator('#auth-out .busy')).toHaveCount(0);
   });
 
+  test('the size of the published key space is the real value of 2^224', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, 'eavesdrop');
+    // The page writes the number as prose, so compute it here: about 2.7 × 10^67,
+    // far below the usual 10^80 estimate for atoms it used to be compared with.
+    expect((2 ** 224).toExponential(1)).toBe('2.7e+67');
+    await expect(page.locator('#eav-out')).toContainText('2^224 ≈ 2.7 × 10^67');
+    await expect(page.locator('#eav-out')).not.toContainText('atoms');
+  });
+
   test('the six non-arrival panels ship hidden and empty ([hidden] probe)', async ({ page }) => {
     await boot(page, 'dark');
     for (const id of ['auth', 'breakhb', 'hbplus', 'mitm', 'negative', 'eavesdrop']) {

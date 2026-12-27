@@ -86,7 +86,7 @@ export function renderEavesdrop(root: HTMLElement): void {
     } else {
       out.append(verdict('exhaustive-found', 'fail', `MISSED — too few rounds or too much noise; the best candidate is ${hamming(res.best, x)} bit(s) off. Record more rounds.`));
     }
-    out.append(callout('danger', `Each added key bit DOUBLES this search. At k = 16 it is ${candidateCount(16).toLocaleString()} candidates; at the published k = 224 it is 2^224 — more than the atoms in the observable universe, on every machine that will ever exist. This is why LPN is a hardness assumption, and why real attacks use BKW (Blum–Kalai–Wasserman, 2003) and its successors, which this lab names but does not build.`));
+    out.append(callout('danger', `Each added key bit doubles this search. At k = 16 it is ${candidateCount(16).toLocaleString()} candidates. At the published k = 224 it is 2^224 ≈ 2.7 × 10^67, so trying every key is not realistic. Exhaustive search is not the best attack, though. BKW (Blum–Kalai–Wasserman, 2003) and its successors need far fewer steps than 2^k. This lab names them but does not build them.`));
   }
 
   function numInput(id: string, label: string, value: string, type = 'number'): { wrap: HTMLElement; input: HTMLInputElement } {
